@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>انی‌فال · بورد انیمه و فیلم‌های انیمه</title>
+  <meta name="description" content="جدیدترین انیمه‌های فصل، محبوب‌ترین سریال‌ها، بهترین فیلم‌ها و کلاسیک‌های ماندگار — با خلاصه، امتیاز و اطلاعات کامل." />
+  <meta name="theme-color" content="#f6f1e8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="logo" id="brand" href="#" aria-label="انی‌فال · صفحه‌ی اصلی">
+        <span class="logo__mark" aria-hidden="true">あ</span>
+        <span class="logo__name">انی<em>فال</em></span>
+        <span class="logo__latin" aria-hidden="true">ANIFALL</span>
+      </a>
+
+      <div class="search">
+        <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 4.2 12.6l4.1 4.1a1 1 0 0 0 1.4-1.4l-4.1-4.1A7 7 0 0 0 10 3Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>
+        <input id="searchInput" type="search" placeholder="جستجو در انیمه‌ها و فیلم‌ها…" autocomplete="off" spellcheck="false" aria-label="جستجوی انیمه" />
+        <button class="search__clear" id="searchClear" type="button" aria-label="پاک کردن جستجو" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6Z"/></svg>
+        </button>
+      </div>
+
+      <button class="saved" id="favShortcut" type="button" aria-label="لیست ذخیره‌شده‌ها">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7 3.9 12.6a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 7 0l1.1 1.1 1.1-1.1a4.9 4.9 0 0 1 7 7Z"/></svg>
+        <span id="favCount">0</span>
+      </button>
+    </div>
+
+    <nav class="chips" id="chips" aria-label="دسته‌بندی‌ها"></nav>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-label="بورد پیشنهادی">
+      <div class="hero__copy">
+        <span class="hero__kicker">بوردِ هفته</span>
+        <h1 class="hero__title" id="heroTitle">هر انیمه‌ای که دنبالش بودی</h1>
+        <p class="hero__sub" id="heroSub">تازه‌های فصل، محبوب‌ترین سریال‌ها، فیلم‌های سینمایی و کلاسیک‌های ماندگار — با خلاصه و امتیاز، یک‌جا.</p>
+        <div class="hero__chips" id="heroChips"></div>
+        <div class="hero__actions">
+          <button class="btn btn--ink" id="heroDetails" type="button" hidden>مشاهده‌ی جزئیات</button>
+          <button class="btn btn--line" id="heroFav" type="button" hidden>ذخیره در لیست</button>
+        </div>
+      </div>
+
+      <div class="hero__stack" id="heroStack" aria-hidden="true"></div>
+    </section>
+
+    <section class="feed" id="feed">
+      <div class="feed__head">
+        <h2 id="sectionTitle">در حال پخش</h2>
+        <p id="sectionSub"></p>
+      </div>
+
+      <div class="boardbar" id="boardBar" hidden></div>
+
+      <div class="masonry" id="grid"></div>
+
+      <div class="notice" id="notice" hidden>
+        <span class="notice__mark" aria-hidden="true">!</span>
+        <p id="noticeText"></p>
+        <button class="btn btn--ink" id="noticeRetry" type="button" hidden>تلاش دوباره</button>
+      </div>
+
+      <div class="feed__foot">
+        <button class="btn btn--ink btn--wide" id="loadMore" type="button" hidden>پین‌های بیشتر</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="foot__mark" aria-hidden="true">あ</span>
+    <p>داده‌ها از <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a> و <a href="https://kitsu.io" target="_blank" rel="noopener">Kitsu</a></p>
+    <p class="foot__dim">انی‌فال کاتالوگ است؛ هیچ محتوایی اینجا میزبانی یا پخش نمی‌شود.</p>
+  </footer>
+
+  <div class="sheet" id="modal" hidden>
+    <div class="sheet__veil" data-close="1"></div>
+    <article class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button class="sheet__close" type="button" data-close="1" aria-label="بستن">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6Z"/></svg>
+      </button>
+      <div class="sheet__body" id="modalBody"></div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <div class="deck" id="deck" hidden>
+    <div class="deck__veil" data-deck-close="1"></div>
+    <section class="deck__panel" role="dialog" aria-modal="true" aria-label="کشف انیمه بر اساس حال و هوا">
+      <button class="deck__close" type="button" data-deck-close="1" aria-label="بستن">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6Z"/></svg>
+      </button>
+
+      <div class="deck__chooser" id="deckChooser">
+        <span class="deck__kicker">کشف</span>
+        <h2 class="deck__title">امشب چه حالی داری؟</h2>
+        <p class="deck__hint">یک حال‌وهوا و یک مقدار وقت انتخاب کن؛ چند پیشنهاد برایت می‌چینیم.</p>
+        <div class="deck__choices" id="deckMoods"></div>
+        <div class="deck__choices deck__choices--time" id="deckTimes"></div>
+      </div>
+
+      <div class="deck__stage" id="deckStage" hidden>
+        <div class="deck__cards" id="deckCards"></div>
+        <div class="deck__actions">
+          <button class="btn btn--line" id="deckSkip" type="button">رد کن</button>
+          <button class="btn btn--ink" id="deckSave" type="button">بورد کن</button>
+          <button class="btn btn--line" id="deckInfo" type="button">جزئیات</button>
+        </div>
+        <p class="deck__note" id="deckNote"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script src="discover.js" defer></script>
+</body>
+</html>
